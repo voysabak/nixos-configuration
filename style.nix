@@ -10,7 +10,8 @@
     enable = true;
     defaultFonts = {
       monospace = [ "Roboto Mono" ];
-      sansSerif = [ "Roboto Mono" ];
+      sansSerif = [ "Roboto Mono" ]; # Если хотите вообще весь интерфейс сделать моноширинным
     };
   };
+
 }

@@ -8,14 +8,21 @@
       nos = "sudo nixos-rebuild switch";
       nob = "sudo nixos-rebuild build";
 
+      nof = "cd /etc/nixos/ & sudo nixos-rebuild switch --flake .#nixos";
+
       c = "clear";
       ll = "ls -la";
 
-      upd = "sudo nix-channel --update";
+      sachi_bit = "echo 'some_phrase_or_command' | wl-copy";
 
+      upd = "sudo nix-channel --update";
+      fupd = "cd /etc/nixos/ & nix flake update";
       ai_run = "ollama run llama3.1";
 
       ff = "fastfetch";
+
+      split_lock_off = "sudo sysctl -w kernel.split_lock_mitigate=0";
+      split_lock_on = "sudo sysctl -w kernel.split_lock_mitigate=1";
     };
     interactiveShellInit = ''
       if test -z "$WAYLAND_DISPLAY" -a -z "$DISPLAY" -a (tty) = "/dev/tty1"
@@ -26,7 +33,7 @@
 
   programs.gamemode = {
     enable = true;
-    enableRenice = true; # CPU high priority for games
+    enableRenice = true; # Приоритет CPU для игр
     settings = {
       general = {
         softrealtime = "auto";
@@ -44,21 +51,22 @@
 
   programs.dconf.enable = true;
 
-  services.ollama = {
-    enable = true;
-    # GPU Acceleration:
-    package = pkgs.ollama-cuda;
+  # services.ollama = {
+  #   enable = false;
+  #   # Выберите ускорение под вашу видеокарту:
+  #   package = pkgs.ollama-cuda;
 
-    loadModels = [ "llama3.1" ];
-  };
+  #   # Опционально: загружать нужные модели автоматически при старте службы
+  #   loadModels = [ "llama3.1" ];
+  # };
 
-  services.open-webui = {
-    enable = false;
-    port = 8080;
-    environment = {
-      OLLAMA_API_BASE_URL = "http://127.0.0.1:11434";
-    };
-  };
+  # services.open-webui = {
+  #   enable = false;
+  #   port = 8080;
+  #   environment = {
+  #     OLLAMA_API_BASE_URL = "http://127.0.0.1:11434";
+  #   };
+  # };
 
   networking.firewall = {
     enable = true;
@@ -80,7 +88,7 @@
 
   services.printing = {
     enable = true;
-    # Drivers for Canon printers
+    # Драйверы для принтеров Canon и других мар
     drivers = [
       pkgs.gutenprint
       pkgs.cnijfilter2
@@ -95,15 +103,16 @@
 
   hardware.sane = {
     enable = true;
-    extraBackends = [ pkgs.sane-airscan ]; # USB scanner support
+    extraBackends = [ pkgs.sane-airscan ]; # Поддержка современных сетевых/USB сканеров
   };
 
   users.users.sachi.extraGroups = [
     "scanner"
     "lp"
+    # for docker  docker compose up -d
+    "docker"
   ];
 
-  # For OBS plugins:
   environment.systemPackages = with pkgs; [
     (wrapOBS {
       plugins = with pkgs.obs-studio-plugins; [
@@ -115,4 +124,29 @@
     })
   ];
 
+
+  # DOCKER
+  # Включаем демон Docker
+  virtualisation.docker.enable = true;
+
+  # Добавляем вашего пользователя в группу docker,
+  # чтобы можно было запускать docker без sudo (потребуется перелогин)
+
+  # Опционально: если планируете пробрасывать порт 3000, откройте его в фаерволе
+  # networking.firewall.allowedTCPPorts = [ 3000 ];
+
+
+  #VirtualBOX
+   virtualisation.virtualbox.host.enable = true;
+   users.extraGroups.vboxusers.members = [ "sachi" ];
+
+
+
+  # FLATPAK
+  services.flatpak.enable = true;
+
+
+  services.openssh = {
+    enable = true;
+  };
 }

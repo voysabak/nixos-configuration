@@ -13,6 +13,10 @@
 
   i18n.defaultLocale = "en_US.UTF-8";
 
+  boot.kernel.sysctl = {
+    "vm.max_map_count" = 2147483642;
+  };
+
   services.xserver.xkb = {
     layout = "us";
     variant = "";
@@ -25,11 +29,11 @@
       "networkmanager"
       "wheel"
       "gamemode"
+      "video"
+      "render"
     ];
     shell = pkgs.fish;
-    packages = with pkgs; [ ];
   };
-
   nixpkgs.config.allowUnfree = true;
 
   system.stateVersion = "26.05";
@@ -43,18 +47,21 @@
   ];
 
   nix.settings = {
-    # Unites same files in /nix/store (saves storage on disk)
+    # Автоматически объединять одинаковые файлы в /nix/store (сохраняет место на диске)
     auto-optimise-store = true;
   };
 
   nix.gc = {
-    # Automaic garbage collector
+    # Включаем автоматический сборщик мусора
     automatic = true;
-    
-    # Sunday cleaning
+
+    # Запускать каждую неделю (по воскресеньям)
     dates = "weekly";
-    
-    # Delete older 7 days
+
+    # Удалять генерации старше 7 дней (можно указать 14d, 30d и т.д.)
     options = "--delete-older-than 7d";
   };
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  
 }

@@ -20,22 +20,22 @@ let
     system = pkgs.stdenv.hostPlatform.system;
     config.allowUnfree = true; # Разрешаем несвободное ПО (для discord, spotify и т.д.)
   };
-  strataSrc = builtins.fetchGit {
-    url = "https://github.com/lgse/strata.git";
-    rev = "2d2a14610c5d68eb9f77384e4f1414c0489cd232"; 
-  };
-
-  strata = pkgs.callPackage "${strataSrc}/package.nix" {
-    # Переопределяем rustPlatform, используя unstable
-    rustPlatform = unstable.makeRustPlatform {
-      rustc = unstable.rustc;
-      cargo = unstable.cargo;
-    };
-  };
+#   strataSrc = builtins.fetchGit {
+#     url = "https://github.com/lgse/strata.git";
+#     rev = "2d2a14610c5d68eb9f77384e4f1414c0489cd232"; 
+#   };
+# 
+#   strata = pkgs.callPackage "${strataSrc}/package.nix" {
+#     # Переопределяем rustPlatform, используя unstable
+#     rustPlatform = unstable.makeRustPlatform {
+#       rustc = unstable.rustc;
+#       cargo = unstable.cargo;
+#     };
+#   };
 in
 {
   environment.systemPackages = with pkgs; [
-    unstable.hyprland
+    # unstable.hyprland
     unstable.kitty
     dconf
     unstable.waybar
@@ -80,7 +80,7 @@ in
     nodejs
     unstable.discord
     nixfmt
-    unstable.gamescope
+    gamescope
     gamemode
     mangohud
     baobab
@@ -102,7 +102,6 @@ in
     gnome-themes-extra
     catppuccin-gtk
     helium-browser
-    strata
     dua
     libnotify
     unstable.protonplus
@@ -111,19 +110,26 @@ in
     unstable.opencode
     lsof
     unstable.zed-editor
+    sound-theme-freedesktop
+    gh
+    qbittorrent
+    claude-code
   ];
 
-  # STRATA CONFIGS
-  xdg.portal.enable = true;
-  xdg.portal.extraPortals = [ strata.fileChooserPortal ];
-  # Указываем Strata в качестве бэкенда для FileChooser
-  xdg.portal.config.common."org.freedesktop.impl.portal.FileChooser" = [ "strata" ];
-
-  # Добавляем DBus сервис FileManager1 от Strata
-  services.dbus.packages = [ strata.fileManagerService ];
+#   # STRATA CONFIGS
+#   xdg.portal.enable = true;
+#   xdg.portal.extraPortals = [ strata.fileChooserPortal ];
+#   # Указываем Strata в качестве бэкенда для FileChooser
+#   xdg.portal.config.common."org.freedesktop.impl.portal.FileChooser" = [ "strata" ];
+# 
+#   # Добавляем DBus сервис FileManager1 от Strata
+#   services.dbus.packages = [ strata.fileManagerService ];
 
   # Включаем gvfs для поддержки сетевых ресурсов и udisks2 для управления дисками
-  services.gvfs.enable = true;
-  services.udisks2.enable = true;
+  # services.gvfs.enable = true;
+  # services.udisks2.enable = true;
+
+
+  
 
 }

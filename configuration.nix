@@ -10,5 +10,7 @@
     ./modules/style.nix
     ./modules/system.nix
     ./modules/packages.nix
+    ./modules/strata.nix
   ];
+
 }

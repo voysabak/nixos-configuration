@@ -5,18 +5,21 @@
   programs.fish = {
     enable = true;
     shellAliases = {
-      nos = "sudo nixos-rebuild switch";
-      nob = "sudo nixos-rebuild build";
-
-      nof = "cd /etc/nixos/ & sudo nixos-rebuild switch --flake .#nixos";
-
+#       nos = "sudo nixos-rebuild switch";
+#       nob = "sudo nixos-rebuild build";
+#
+#       nof = "cd /etc/nixos/ & sudo nixos-rebuild switch --flake .#nixos";
+#       upd = "sudo nix-channel --update";
+#       fupd = "cd /etc/nixos/ & nix flake update";
+      nos = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
+      nob = "sudo nixos-rebuild build --flake /etc/nixos#nixos";
+      fupd = "nix flake update --flake /etc/nixos";
       c = "clear";
       ll = "ls -la";
 
-      sachi_bit = "echo 'some_phrase_or_command' | wl-copy";
+      sachi_bit = "echo 'your_command_or_phrase' | wl-copy";
+      
 
-      upd = "sudo nix-channel --update";
-      fupd = "cd /etc/nixos/ & nix flake update";
       ai_run = "ollama run llama3.1";
 
       ff = "fastfetch";
@@ -137,16 +140,19 @@
 
 
   #VirtualBOX
-   virtualisation.virtualbox.host.enable = true;
-   users.extraGroups.vboxusers.members = [ "sachi" ];
+  virtualisation.virtualbox.host.enable = true;
+  users.extraGroups.vboxusers.members = [ "sachi" ];
 
 
 
   # FLATPAK
   services.flatpak.enable = true;
 
-
+  #SSH
   services.openssh = {
     enable = true;
   };
+
+  #KDE CONNECT
+  programs.kdeconnect.enable = true;
 }

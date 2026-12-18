@@ -3,10 +3,13 @@
 
   inputs = {
     # Стабильный nixpkgs (для большинства пакетов)
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11"; # Укажите вашу версию, например nixos-25.11 или nixos-unstable
 
     # Нестабильный nixpkgs (для hyprland, kitty, waybar и т.д.)
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+
+
+    strata.url = "github:lgse/strata";
   };
 
   outputs =

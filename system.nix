@@ -36,7 +36,7 @@
   };
   nixpkgs.config.allowUnfree = true;
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 
   services.udisks2.enable = true;
   services.gvfs.enable = true;
@@ -63,5 +63,4 @@
   };
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  
 }
